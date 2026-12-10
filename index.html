@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Uptown Grillers – Digital Menu</title>
+<meta name="claude:search" content="A demo QR-code restaurant ordering page for Uptown Grillers. Customers browse the menu on their phone, add items to a cart and place an order for their table. A separate kitchen view shows incoming orders live with Preparing, Ready and Served buttons. Also known as a digital menu or QR menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf5ef;--card:#fff;--line:#e6d8cb;--tx:#2a1a14;--mut:#7a6558;--ac:#d9650b;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1210;--card:#2a1c18;--line:#43302a;--tx:#f6ece4;--mut:#b9a395;--ac:#f5821f;--acx:#1b1210}}
+:root[data-theme="dark"]{--bg:#1b1210;--card:#2a1c18;--line:#43302a;--tx:#f6ece4;--mut:#b9a395;--ac:#f5821f;--acx:#1b1210}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px}
+header{background:#2b1710;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 14px}
+header img{width:52px;height:52px;border-radius:50%}
+header h1{font-size:18px;margin:0}
+header small{color:#e8c9b5}
+header nav{margin-left:auto}
+header nav a{color:#ffb673;font-size:14px;text-decoration:none;border:1px solid #ffb673;border-radius:16px;padding:5px 10px}
+#st{font-size:12px;color:var(--mut);padding:6px 14px}
+#app{padding:0 12px;max-width:640px;margin:0 auto}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:18px;padding:8px 14px;font-size:15px}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.nm{font-weight:600;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button,.pri,.gh{border:0;border-radius:10px;font-size:15px;padding:9px 12px;background:var(--ac);color:var(--acx);font-weight:600}
+.gh{background:transparent;color:var(--mut);width:100%}
+.pri{width:100%;margin-top:8px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:var(--acx);text-align:center;font-weight:700;padding:15px;border-radius:14px;max-width:616px;margin:0 auto;z-index:5}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:flex;align-items:flex-end}
+.sheet .in{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:18px 18px 0 0;padding:16px;max-width:640px;margin:0 auto}
+.ln{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ln span{flex:1}
+.ln button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:18px}
+input,textarea{width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+.tot{font-weight:700;font-size:18px;margin:12px 0 4px}
+.trk{background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.oc .hd{display:flex;justify-content:space-between}
+.oc ul{margin:8px 0;padding-left:18px}
+.hint,.empty{color:var(--mut);font-size:14px}
+h3{margin:18px 0 4px}
+</style></head><body>
+<header><img src="data:image/jpeg;base64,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" alt="Uptown Grillers logo"><div><h1>Uptown Grillers</h1><small id="sub"></small></div><nav id="nav"></nav></header>
+<div id="st"></div><div id="app"></div>
+<script>
+const D=`Burgers
+UG Classic|160
+UG Classic Cheese|180
+Smokey BBQ Cheese|200
+Sausage Thrill|220
+Chicken Cheese Blaster (2 patty, 2 cheese)|280
+House Special (2 patty, 2 cheese, chicken bacon, grilled mushrooms)|350
+Appetizers
+BBQ Wings|6 pcs:180,8 pcs:220
+Hot Tangy Wings|6 pcs:200,8 pcs:240
+Potato Wedges|90
+French Fries|80
+Chicken Cheese Wonton|4 pcs:150,6 pcs:200
+Thai Fried Chicken|4 pcs:200,6 pcs:250
+Chicken Lollipop|6 pcs:200,8 pcs:250
+Chicken Toast|4 pcs:150,6 pcs:200
+UG Special Dory Crumbs|6 pcs:145,12 pcs:280
+Dry Garlic Mushroom|240
+Cashew Nut Salad|290
+Tower Nachos|190
+Platters
+Peri Peri Chicken (fried rice and sautéed vegetables)|270
+Lemon Butter Chicken (fried rice, vegetables, coleslaw)|290
+Beef Chilli Onion Platter|350
+Mushroom Chicken Platter|320
+Dry Chilli Prawn Platter|350
+UG Special Couple’s Platter|600
+BBQ Chicken Rice Bowl|160
+Dry Chilli Beef Rice Bowl|180
+Mega Platters
+Platter for 3 – A|1399
+Platter for 3 – B|1649
+Platter for 4 – A|1999
+Platter for 4 – B|2199
+Desserts
+Falooda|149
+Ice Cream (Chocolate / Vanilla / Strawberry)|1 scoop:80,2 scoops:120,3 scoops:160
+Fresh Juice
+Orange|120
+Lemon|100
+Papaya|100
+Pineapple|120
+Apple|120
+Mango|120
+Green Mango|120
+Grape|180
+Watermelon|120
+Mixed Juice|130
+Add-ons
+BBQ Sauce|20
+Mayo|20
+Cheese|25
+Egg|25
+Sausage|30
+Beef Bacon|60
+Chicken Patty|90
+Beef Patty|100`;
+const MENU=[];
+D.split('\n').forEach(l=>{const i=l.lastIndexOf('|');if(i<0){MENU.push({n:l,items:[]});return}
+ const p=l.slice(i+1);MENU[MENU.length-1].items.push({n:l.slice(0,i),p:p.includes(':')?p.split(',').map(x=>{const[a,b]=x.split(':');return[a,+b]}):[['',+p]]})});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let staff=!window.claude,cat=0,cart={},open=false,nm='',note='',mine=[],orders=[],db=null,err='';const mem=[];orders=mem;
+const tableNo=()=>{const m=location.hash.match(/^#table-(\d+)/);return m?m[1]:'1'};
+const isK=()=>location.hash==='#kitchen';
+const count=()=>Object.values(cart).reduce((a,c)=>a+c.q,0);
+const total=()=>Object.values(cart).reduce((a,c)=>a+c.q*c.p,0);
+const LBL={new:'Received – waiting for the kitchen',preparing:'Being prepared 🔥',ready:'Ready – coming to your table!',served:'Served. Enjoy!'};
+function render(soft){
+ if(soft&&document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ const k=isK();
+ $('#sub').textContent=k?'Kitchen dashboard':'Table '+tableNo();
+ $('#nav').innerHTML='';
+ $('#st').textContent=k?(db?'● Live: orders sync between phones':'● Offline demo: orders stay on this device'):'';
+ $('#app').innerHTML=k?(staff?kitchen():'<p class="hint" style="padding:20px 4px">Staff only. Open this page from the restaurant’s signed-in account to see orders.</p>'):customer();
+}
+function customer(){
+ let h='<div class="tabs">'+MENU.map((m,i)=>`<button data-a="cat" data-i="${i}" class="${i==cat?'on':''}">${esc(m.n)}</button>`).join('')+'</div>';
+ h+=mine.map(id=>{const o=orders.find(x=>x.id===id);return o?`<div class="trk"><b>✓ Order placed · ৳${o.total}</b><br>The kitchen has received it.</div>`:''}).join('');
+ if(err)h+=`<div class="trk">${esc(err)}</div>`;
+ h+=MENU[cat].items.map(it=>`<div class="it"><div class="nm">${esc(it.n)}</div><div class="op">${it.p.map(p=>`<button data-a="add" data-n="${esc(it.n)}" data-l="${esc(p[0])}" data-p="${p[1]}">${p[0]?esc(p[0])+' · ':''}৳${p[1]} +</button>`).join('')}</div></div>`).join('');
+ if(count())h+=`<div class="bar" data-a="cart">View order (${count()}) · ৳${total()}</div>`;
+ if(open){
+  h+=`<div class="sheet"><div class="in"><h3 style="margin-top:0">Your order · Table ${esc(tableNo())}</h3>`+Object.entries(cart).map(([k,c])=>`<div class="ln"><span>${esc(c.n)}${c.l?' ('+esc(c.l)+')':''}<br><small>৳${c.p} each</small></span><button data-a="dec" data-k="${esc(k)}">−</button><b>${c.q}</b><button data-a="inc" data-k="${esc(k)}">+</button></div>`).join('')
+  +`<input id="nm" placeholder="Your name (optional)" value="${esc(nm)}"><textarea id="note" rows="2" placeholder="Notes: spice level, chicken or beef…">${esc(note)}</textarea><div class="tot">Total ৳${total()}</div><button class="pri" data-a="place">Place order</button><button class="gh" data-a="cart">Keep browsing</button></div></div>`;
+ }
+ return h;
+}
+const S=[['new','New orders','Start preparing','preparing'],['preparing','Preparing','Mark ready','ready'],['ready','Ready to serve','Mark served','served']];
+function kitchen(){
+ const list=[...orders].sort((a,b)=>a.ts-b.ts);
+ let h='<p class="hint">Table QR links: add <b>#table-5</b> (any number) to this page’s link.</p>';
+ S.forEach(([s,t,btn,nx])=>{const l=list.filter(o=>o.status===s);
+  h+=`<h3>${t} (${l.length})</h3>`+(l.length?l.map(o=>`<div class="oc"><div class="hd"><b>Table ${esc(o.table)}${o.name?' · '+esc(o.name):''}</b><span class="hint">${new Date(o.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div><ul>${(o.items||[]).map(i=>`<li>${i.q} × ${esc(i.n)}${i.l?' ('+esc(i.l)+')':''}</li>`).join('')}</ul>${o.note?`<div class="hint">Note: ${esc(o.note)}</div>`:''}<b>৳${o.total}</b><button class="pri" data-a="st" data-id="${esc(o.id)}" data-s="${nx}">${btn}</button></div>`).join(''):'<div class="empty">None</div>');});
+ return h+`<p class="hint">Served so far: ${list.filter(o=>o.status==='served').length}</p>`;
+}
+async function place(){
+ const o={table:tableNo(),name:nm.trim(),note:note.trim(),items:Object.values(cart).map(c=>({n:c.n,l:c.l,p:c.p,q:c.q})),total:total(),status:'new',ts:Date.now()};
+ try{let id;if(db){id=(await db.collection('orders').add(o)).id}else{id='L'+Date.now();mem.push({id,...o})}
+  mine.unshift(id);cart={};open=false;nm='';note='';err=''}
+ catch(e){err='Could not send the order. Please try again or call a waiter.'}
+ render();
+}
+async function setStatus(id,s){
+ try{if(db)await db.collection('orders').doc(id).update({status:s});else{const o=mem.find(x=>x.id===id);if(o)o.status=s}}catch(e){}
+ render();
+}
+document.addEventListener('input',e=>{if(e.target.id==='nm')nm=e.target.value;if(e.target.id==='note')note=e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
+ if(a==='cat')cat=+d.i;
+ else if(a==='add'){const k=d.n+'|'+d.l;(cart[k]=cart[k]||{n:d.n,l:d.l,p:+d.p,q:0}).q++}
+ else if(a==='inc'||a==='dec'){const c=cart[d.k];if(c){c.q+=a==='inc'?1:-1;if(c.q<=0)delete cart[d.k]}if(!count())open=false}
+ else if(a==='cart')open=!open;
+ else if(a==='place'){place();return}
+ else if(a==='st'){setStatus(d.id,d.s);return}
+ render();
+});
+addEventListener('hashchange',()=>render());
+render();
+(async()=>{try{if(!window.claude)return;try{const u=await claude.use('user');staff=!!(u&&await u.canEdit())}catch(e){}render(true);const d=await claude.use('db');if(!d)return;db=d;
+ d.collection('orders').onSnapshot(s=>{orders=s.docs.map(x=>({id:x.id,...x.data()}));render(true)},()=>{});render(true)}catch(e){}})();
+</script></body></html>
