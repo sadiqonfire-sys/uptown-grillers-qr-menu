@@ -156,16 +156,17 @@ async function place(){
 }
 function track(id,restored){
  if(unsubMine)unsubMine();
- try{localStorage.setItem('ug_order',id+'|'+Date.now())}catch(e){}
+ try{localStorage.setItem('ug_order_'+tableNo(),id+'|'+Date.now())}catch(e){}
  let prev=restored?'restored':null;
  unsubMine=onSnapshot(doc(db,'orders',id),d=>{
   const st=d.exists()?d.data().status:null;if(!st)return;
-  if(restored&&prev==='restored'&&st==='served'){try{localStorage.removeItem('ug_order')}catch(e){}return}
+  if(restored&&prev==='restored'&&st==='served'){try{localStorage.removeItem('ug_order_'+tableNo())}catch(e){}return}
   if(prev&&prev!=='restored'&&st!==prev&&st==='ready'){beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}document.title='🔔 Your order is ready!'}
   prev=st;myStatus=st;sent=true;render(true);
  },()=>{});
 }
-try{const v=(localStorage.getItem('ug_order')||'').split('|');if(v[0]&&Date.now()-Number(v[1])<3*3600*1000&&!isK())track(v[0],true)}catch(e){}
+function restore(){try{const v=(localStorage.getItem('ug_order_'+tableNo())||'').split('|');if(v[0]&&Date.now()-Number(v[1])<3*3600*1000&&!isK())track(v[0],true)}catch(e){}}
+restore();
 async function setStatus(id,s){try{await updateDoc(doc(db,'orders',id),{status:s})}catch(e){}}
 async function login(){
  try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);authMsg=''}
@@ -191,6 +192,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='logout'){signOut(auth);return}
  render();
 });
-addEventListener('hashchange',()=>render());
+addEventListener('hashchange',()=>{if(unsubMine){unsubMine();unsubMine=null}sent=false;myStatus='';document.title='Uptown Grillers – Digital Menu';restore();render()});
 render();
 </script></body></html>
